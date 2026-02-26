@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Options</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ECF4D6;
+            color: #265073;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+        }
+        .logo {
+            margin-bottom: 40px;
+        }
+        .options {
+            display: flex;
+            gap: 20px;
+        }
+        .option {
+            background-color: #9AD0C2;
+            padding: 20px;
+            border-radius: 10px;
+            width: 180px;
+            text-align: center;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            color: #265073;
+        }
+        .option:hover {
+            background-color: #97c4b8;
+        }
+        .option span {
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><white>Pneumonia Detection System</h1>
+        <br>          
+       
+        <div class="options">
+            <a href="page1.html" class="option">
+                <span role="img" aria-label="lightbulb">💡</span>
+                <span>Upload the x-ray</span>
+            </a>
+            <a href="page2.html" class="option">
+                <span role="img" aria-label="book">📚</span>
+                <span>Consult the Experts</span>
+            </a>
+            <a href="page3.html" class="option">
+                <span role="img" aria-label="calendar">📅</span>
+                <span>Check the medications</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

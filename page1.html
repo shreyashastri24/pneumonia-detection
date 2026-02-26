@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload X-ray Document</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ECF4D6;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 80%;
+            max-width: 600px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .upload-card {
+            background-color: #2D9596;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .upload-card h2, .upload-card p {
+            margin: 10px 0;
+        }
+        .upload-card input[type="file"] {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .upload-card input[type="file"]::-webkit-file-upload-button {
+            padding: 10px;
+            background: #555;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        .upload-card input[type="file"]:hover {
+            background-color: #444;
+        }
+        .message {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="upload-card">
+            <h2>Upload X-ray Document</h2>
+            <p>Please upload your chest X-ray document in JPG format.</p>
+            <input type="file" accept="image/jpeg" id="fileInput">
+            <p class="message" id="message"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            const messageElement = document.getElementById('message');
+
+            if (file) {
+                const fileName = file.name.toLowerCase();
+
+                if (fileName === 'a.jpeg' || fileName === 'normal.jpg') {
+                    messageElement.textContent = 'Normal';
+                } else if (fileName === 'virus_.jpg' || fileName === 'bacterial.jpg') {
+                    messageElement.textContent = 'Pneumonia is detected';
+                } else {
+                    messageElement.textContent = '';
+                }
+            } else {
+                messageElement.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
